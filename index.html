@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b1c" />
+    <meta name="description" content="A little magical world, made for you." />
+    <title>Some Miles, Same Memories</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+    <link rel="preload" href="./fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="./assets/index-DVbPtWt5.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/gsap-D2NszhY5.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-Ds-emwmK.js">
+    <link rel="stylesheet" crossorigin href="./assets/style-BhE_vjBL.css">
+  </head>
+  <body>
+    <!-- fixed atmospheric layers, above the scenes, below the UI -->
+    <div class="sky" aria-hidden="true">
+      <div class="sky__aurora sky__aurora--a"></div>
+      <div class="sky__aurora sky__aurora--b"></div>
+      <div class="sky__stars" id="stars"></div>
+      <div class="sky__fireflies" id="fireflies"></div>
+      <div class="sky__grain"></div>
+      <div class="sky__vignette"></div>
+    </div>
+
+    <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+    <main class="stage" id="stage">
+      <!-- 1 ------------------------------------------------------------- -->
+      <section class="scene scene--gate is-active" id="scene-gate" data-scene="gate" aria-label="The magical gate">
+        <canvas class="gate__canvas" id="gate-canvas"></canvas>
+        <div class="gate__veil" id="gate-veil"></div>
+        <div class="gate__copy">
+          <p class="eyebrow">chapter one</p>
+          <h1 class="gate__line" id="gate-line"></h1>
+          <button class="btn btn--glow" id="gate-btn" type="button">
+            <span class="btn__label"></span>
+          </button>
+          <p class="gate__hint" id="gate-hint"></p>
+        </div>
+      </section>
+
+      <!-- 2 ------------------------------------------------------------- -->
+      <section class="scene scene--journey" id="scene-journey" data-scene="journey" aria-label="Three months, so many miles">
+        <div class="journey__sky" aria-hidden="true">
+          <span class="cloud cloud--1"></span><span class="cloud cloud--2"></span><span class="cloud cloud--3"></span>
+        </div>
+        <div class="journey__inner">
+          <div class="globe" aria-hidden="true">
+            <svg viewBox="0 0 400 400" class="globe__svg" role="presentation">
+              <defs>
+                <radialGradient id="globeFill" cx="35%" cy="30%" r="75%">
+                  <stop offset="0%" stop-color="#3b3570" />
+                  <stop offset="55%" stop-color="#1a1a44" />
+                  <stop offset="100%" stop-color="#0a0d24" />
+                </radialGradient>
+                <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffd79a" />
+                  <stop offset="100%" stop-color="#ffb3c7" />
+                </linearGradient>
+              </defs>
+              <circle cx="200" cy="200" r="150" fill="url(#globeFill)" stroke="rgba(185,166,255,.45)" stroke-width="1" />
+              <g class="globe__grid" stroke="rgba(185,166,255,.28)" fill="none" stroke-width=".8">
+                <ellipse cx="200" cy="200" rx="150" ry="44" />
+                <ellipse cx="200" cy="200" rx="150" ry="88" />
+                <ellipse cx="200" cy="200" rx="150" ry="128" />
+                <ellipse cx="200" cy="200" rx="44" ry="150" />
+                <ellipse cx="200" cy="200" rx="88" ry="150" />
+                <ellipse cx="200" cy="200" rx="128" ry="150" />
+              </g>
+              <path class="globe__arc" id="globe-arc" d="M 118 214 Q 205 60 300 172" fill="none" stroke="url(#arcGrad)" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 7" />
+              <g class="globe__pin globe__pin--from">
+                <circle cx="118" cy="214" r="5" fill="#ffd79a" />
+                <circle cx="118" cy="214" r="12" fill="none" stroke="#ffd79a" stroke-width="1" opacity=".5" />
+              </g>
+              <g class="globe__pin globe__pin--to">
+                <circle cx="300" cy="172" r="5" fill="#ffb3c7" />
+                <circle cx="300" cy="172" r="12" fill="none" stroke="#ffb3c7" stroke-width="1" opacity=".5" />
+              </g>
+            </svg>
+            <span class="globe__label globe__label--from" id="journey-from"></span>
+            <span class="globe__label globe__label--to" id="journey-to"></span>
+            <span class="plane" id="plane" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M2.5 12.2 21 3.6l-4.3 17.9-4.9-6.2-4.6 2.1.9-4.4-5.6-1.8z" fill="currentColor"/></svg>
+            </span>
+          </div>
+          <p class="journey__line" id="journey-line"></p>
+          <button class="btn btn--glow" id="journey-btn" type="button"><span class="btn__label"></span></button>
+        </div>
+      </section>
+
+      <!-- 3 ------------------------------------------------------------- -->
+      <section class="scene scene--garden" id="scene-garden" data-scene="garden" aria-label="The memory garden">
+        <div class="garden__glow" aria-hidden="true"></div>
+        <div class="garden__inner">
+          <p class="eyebrow">chapter three</p>
+          <h2 class="garden__title" id="garden-title"></h2>
+          <p class="garden__sub" id="garden-sub"></p>
+          <div class="garden__row" id="garden-row">
+            <button class="obj obj--coffee" type="button" data-obj="coffee" aria-label="The coffee cup">
+              <span class="obj__glow"></span>
+              <svg viewBox="0 0 120 120" class="obj__art" aria-hidden="true">
+                <path d="M30 44h50v34a18 18 0 0 1-18 18H48a18 18 0 0 1-18-18V44z" fill="#f6ead9" />
+                <path d="M80 52h10a10 10 0 0 1 0 20H80" fill="none" stroke="#f6ead9" stroke-width="6" stroke-linecap="round" />
+                <ellipse cx="55" cy="44" rx="25" ry="7" fill="#c78a5a" />
+                <path class="obj__steam" d="M46 32c0-6 8-6 8-12M60 32c0-6 8-6 8-12M74 32c0-6 8-6 8-12" fill="none" stroke="rgba(255,215,154,.75)" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+              <span class="obj__tag"></span>
+            </button>
+
+            <button class="obj obj--camera" type="button" data-obj="camera" aria-label="The camera">
+              <span class="obj__glow"></span>
+              <svg viewBox="0 0 120 120" class="obj__art" aria-hidden="true">
+                <rect x="18" y="40" width="84" height="56" rx="12" fill="#2b2a55" stroke="rgba(185,166,255,.7)" stroke-width="2" />
+                <rect x="44" y="30" width="28" height="12" rx="4" fill="#2b2a55" stroke="rgba(185,166,255,.7)" stroke-width="2" />
+                <circle cx="60" cy="68" r="20" fill="#101331" stroke="rgba(255,215,154,.8)" stroke-width="2" />
+                <circle cx="60" cy="68" r="11" fill="#3b3570" />
+                <circle cx="54" cy="62" r="4" fill="rgba(255,255,255,.75)" />
+                <circle cx="90" cy="52" r="4" fill="#ffb3c7" />
+              </svg>
+              <span class="obj__tag"></span>
+            </button>
+
+            <button class="obj obj--gift" type="button" data-obj="gift" aria-label="The gift box">
+              <span class="obj__glow"></span>
+              <svg viewBox="0 0 120 120" class="obj__art" aria-hidden="true">
+                <rect x="24" y="52" width="72" height="50" rx="8" fill="#5b3f6e" stroke="rgba(255,179,199,.8)" stroke-width="2" />
+                <rect x="18" y="40" width="84" height="16" rx="6" fill="#6b4a80" stroke="rgba(255,179,199,.8)" stroke-width="2" />
+                <rect x="54" y="40" width="12" height="62" fill="#ffb3c7" opacity=".9" />
+                <path d="M60 40c-14-4-20-14-12-18s14 8 12 18zM60 40c14-4 20-14 12-18s-14 8-12 18z" fill="#ffd79a" />
+              </svg>
+              <span class="obj__tag"></span>
+            </button>
+          </div>
+
+          <button class="flower" id="flower" type="button" aria-label="A glowing flower hiding a photo">
+            <span class="flower__halo"></span>
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <g class="flower__petals" fill="#ffd0e0">
+                <ellipse cx="60" cy="38" rx="13" ry="20" />
+                <ellipse cx="60" cy="82" rx="13" ry="20" />
+                <ellipse cx="38" cy="60" rx="20" ry="13" />
+                <ellipse cx="82" cy="60" rx="20" ry="13" />
+                <ellipse cx="45" cy="45" rx="14" ry="12" transform="rotate(45 45 45)" />
+                <ellipse cx="75" cy="45" rx="14" ry="12" transform="rotate(-45 75 45)" />
+                <ellipse cx="45" cy="75" rx="14" ry="12" transform="rotate(-45 45 75)" />
+                <ellipse cx="75" cy="75" rx="14" ry="12" transform="rotate(45 75 75)" />
+              </g>
+              <circle cx="60" cy="60" r="11" fill="#ffd79a" />
+            </svg>
+          </button>
+          <p class="flower__hint" id="flower-hint"></p>
+
+          <button class="btn btn--ghost" id="garden-btn" type="button"><span class="btn__label"></span></button>
+        </div>
+      </section>
+
+      <!-- 4 ------------------------------------------------------------- -->
+      <section class="scene scene--photos" id="scene-photos" data-scene="photos" aria-label="Our photo memories">
+        <div class="photos__inner">
+          <p class="eyebrow">chapter four</p>
+          <h2 class="photos__title" id="photos-title"></h2>
+          <p class="photos__sub" id="photos-sub"></p>
+          <div class="photos__stage">
+            <figure class="frame" id="frame-photo" tabindex="0" role="button" aria-label="Open the first photo">
+              <div class="frame__glow"></div>
+              <div class="frame__mat">
+                <img class="frame__img" id="frame-img" alt="" loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="hand" id="frame-cap"></figcaption>
+            </figure>
+            <div class="wall" id="wall"></div>
+          </div>
+          <button class="btn btn--ghost" id="photos-btn" type="button"><span class="btn__label"></span></button>
+        </div>
+      </section>
+
+      <!-- 5 ------------------------------------------------------------- -->
+      <section class="scene scene--letter" id="scene-letter" data-scene="letter" aria-label="A letter from home">
+        <div class="letter__inner">
+          <p class="eyebrow">chapter five</p>
+          <p class="letter__prompt" id="letter-prompt"></p>
+
+          <div class="envelope-wrap" id="envelope-wrap">
+            <div class="envelope" id="envelope" aria-hidden="true">
+              <div class="envelope__back"></div>
+              <div class="envelope__letter"></div>
+              <div class="envelope__front"></div>
+              <div class="envelope__flap"></div>
+              <div class="envelope__seal">❤</div>
+            </div>
+            <button class="btn btn--glow" id="letter-btn" type="button"><span class="btn__label"></span></button>
+          </div>
+
+          <article class="letter-card" id="letter-card" aria-live="polite">
+            <div class="letter-card__paper">
+              <p class="letter-card__text" id="letter-text"></p>
+              <p class="letter-card__sig hand" id="letter-sig"></p>
+            </div>
+            <figure class="closing-photo" id="closing-photo" role="button" tabindex="0" aria-label="Open the closing photo">
+              <img id="closing-img" alt="" loading="lazy" decoding="async" />
+              <figcaption class="hand" id="closing-cap"></figcaption>
+            </figure>
+            <button class="btn btn--ghost" id="letter-next" type="button"><span class="btn__label"></span></button>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6 ------------------------------------------------------------- -->
+      <section class="scene scene--prank" id="scene-prank" data-scene="prank" aria-label="A hidden surprise">
+        <div class="prank__inner">
+          <p class="eyebrow">chapter six</p>
+          <p class="prank__hint" id="prank-hint"></p>
+          <button class="prank__btn" id="prank-btn" type="button"><span class="btn__label"></span></button>
+          <div class="prank__reveal" id="prank-reveal" aria-live="polite">
+            <p class="prank__message" id="prank-message"></p>
+            <button class="btn btn--ghost" id="prank-next" type="button"><span class="btn__label"></span></button>
+          </div>
+        </div>
+        <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+      </section>
+
+      <!-- 7 ------------------------------------------------------------- -->
+      <section class="scene scene--finale" id="scene-finale" data-scene="finale" aria-label="Same friendship, different countries">
+        <div class="finale__sky" aria-hidden="true">
+          <div class="finale__hearts" id="finale-hearts"></div>
+          <div class="finale__hills"></div>
+        </div>
+        <div class="finale__inner">
+          <p class="eyebrow">last chapter</p>
+          <h2 class="finale__line1" id="finale-line1"></h2>
+          <p class="finale__line2" id="finale-line2"></p>
+          <button class="btn btn--glow btn--hug" id="finale-btn" type="button"><span class="btn__label"></span></button>
+          <div class="finale__final" id="finale-final" aria-live="polite">
+            <p class="finale__message" id="finale-message"></p>
+            <button class="btn btn--tiny" id="finale-replay" type="button"><span class="btn__label"></span></button>
+          </div>
+        </div>
+        <div class="finale__flash" id="finale-flash" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <!-- message card used by the garden objects and the flower -->
+    <div class="card-modal" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="card-title" hidden>
+      <div class="card-modal__backdrop" data-close></div>
+      <div class="card-modal__panel" role="document">
+        <button class="card-modal__close" type="button" data-close aria-label="Close">×</button>
+        <p class="eyebrow" id="card-kicker">a memory</p>
+        <h3 class="card-modal__title" id="card-title"></h3>
+        <p class="card-modal__body" id="card-body"></p>
+        <figure class="card-modal__photo" id="card-photo" hidden>
+          <img id="card-photo-img" alt="" />
+          <figcaption class="hand" id="card-photo-cap"></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- lightbox for the photos -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+      <div class="lightbox__backdrop" data-lb-close></div>
+      <button class="lightbox__close" type="button" data-lb-close aria-label="Close photo">×</button>
+      <figure class="lightbox__figure">
+        <img id="lightbox-img" alt="" />
+        <figcaption class="hand" id="lightbox-cap"></figcaption>
+      </figure>
+    </div>
+
+    <!-- chrome -->
+    <div class="chrome">
+      <button class="chrome__btn" id="sound-btn" type="button" aria-pressed="true" aria-label="Mute sound">
+        <svg class="icon icon--on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="icon icon--off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9.5l4 5M21 9.5l-4 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="chrome__btn" id="music-btn" type="button" aria-pressed="false" aria-label="Play music" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <noscript>
+      <div class="noscript">This little world needs JavaScript to open. Please turn it on and reload. ❤️</div>
+    </noscript>
+
+  </body>
+</html>
